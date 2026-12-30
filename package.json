@@ -1,6 +1,6 @@
 {
   "name": "keep-the-badge-site",
-  "description": "The badges of For the Badge, kept online at the same paths.",
+  "description": "For the Badge: README badges, kept online at the paths they always had.",
   "private": true,
   "type": "module",
   "version": "1.0.0",

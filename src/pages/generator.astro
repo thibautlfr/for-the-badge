@@ -1,5 +1,6 @@
 ---
 import BadgeTitle from "../components/BadgeTitle.astro";
+import { NAME } from "../config.ts";
 import Page from "../layouts/Page.astro";
 
 const sides = [
@@ -19,7 +20,7 @@ const pairs = [
 ---
 
 <Page
-  title="Make your own badge | Keep the Badge"
+  title={`Make your own badge | ${NAME}`}
   description="Write a README badge in the style of For the Badge: your words, your colours, an icon. Get an address to paste or an SVG to keep."
 >
   <div class="wrap top">
@@ -150,7 +151,7 @@ const pairs = [
       The words are drawn as outlines, so your badge looks the same on every machine. Icons come from
       <a href="https://simpleicons.org">Simple Icons</a>; brands belong to their owners. The address draws the badge on
       request, and the free hosting has a <a href="/about/#limits">daily limit</a>: download the SVG if it must always
-      show. Addresses made with the old generator work here too.
+      show. Addresses made with the old generator still work.
     </p>
   </div>
 </Page>

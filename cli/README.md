@@ -1,6 +1,8 @@
 # keep-the-badge
 
-Replaces the `forthebadge.com` badges of a repository. [For the Badge](https://github.com/andrewsbarbaro/for-the-badge) stops serving images on December 31, 2026.
+Copies the `forthebadge.com` badges of a repository into the repository, so that its READMEs depend on no site.
+
+There is no need to run it for the badges to show: [forthebadge.com](https://forthebadge.com) keeps serving them.
 
 It is not published on npm: run it from this repository.
 
@@ -9,12 +11,12 @@ git clone https://github.com/thibautlfr/keep-the-badge.git
 cd keep-the-badge
 pnpm install && pnpm cli:build
 
-node cli/dist/index.js ../my-project            # same badges, served by badges.thibaut-lefrancois.com
-node cli/dist/index.js ../my-project --copy     # same badges, copied into .github/badges
-node cli/dist/index.js ../my-project --shields  # the closest Shields.io badges
+node cli/dist/index.js ../my-project            # the badges, copied into .github/badges
+node cli/dist/index.js ../my-project --to img   # another folder
+node cli/dist/index.js ../my-project --shields  # the closest Shields.io badges instead
 node cli/dist/index.js ../my-project --dry-run  # only say what would change
 ```
 
-It reads the Markdown, HTML, reStructuredText and AsciiDoc files under the folder you name (the current one by default), skips `node_modules` and hidden folders other than `.github`, and changes nothing but the addresses. No dependencies. Only `--copy` uses the network, to download the badges.
+It reads the Markdown, HTML, reStructuredText and AsciiDoc files under the folder you name (the current one by default), skips `node_modules` and hidden folders other than `.github`, and changes nothing but the addresses of the images. No dependencies. The network is used only to download the badges.
 
-MIT. Not affiliated with For the Badge.
+MIT. The badges are the work of the contributors to the [original repository](https://github.com/andrewsbarbaro/for-the-badge).

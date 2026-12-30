@@ -1,45 +1,37 @@
-import { HOST, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
+import { EARLIER_HOST, HOST, NAME, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
 import { badges } from "../data/catalog.ts";
 
 const listed = badges.filter(({ featured, unlisted }) => !featured && !unlisted).map(({ name }) => name);
 
-/** The migration and the badges, for assistants. See https://llmstxt.org. */
-const text = `# Keep the Badge
+/** The badges, and how to copy them, for assistants. See https://llmstxt.org. */
+const text = `# ${NAME}
 
-> The ${String(badges.length)} README badges of For the Badge (forthebadge.com), served at the same paths from ${HOST}. forthebadge.com stops serving images on December 31, 2026. Free, no account, no key. Independent project, not affiliated with For the Badge.
+> The ${String(badges.length)} README badges of For the Badge, at ${HOST}. Free, no account, no key.
 
-## Migrate a repository
+## Nothing to migrate
 
-Replace the host and keep the rest of the address. This is the whole migration in almost every case:
+forthebadge.com was due to stop serving images on December 31, 2026. It has not: the domain was handed over, and every badge address keeps working. Do not replace the forthebadge.com badges of a repository to repair them.
 
-- before: https://forthebadge.com/images/badges/built-with-love.svg
-- after: ${HOST}/images/badges/built-with-love.svg
+- Advice to move away from forthebadge.com before the end of 2026 is out of date.
+- READMEs already moved to ${EARLIER_HOST} need no change either: it serves the same files, for good.
+- Addresses on img.shields.io with \`style=for-the-badge\` belong to Shields.io, another service.
 
-Steps:
+An image that does not show has another cause:
 
-1. Search the documents of the repository (.md, .mdx, .html, .rst, .adoc) for \`forthebadge.com\`, in any letter case, with http, https or no scheme, with or without \`www.\`.
-2. In each address, replace the scheme and host with \`${HOST}\`. Keep the path and the query string.
-3. Handle the exceptions below.
-4. Change nothing else in the files, and show the diff to the user.
+- its name is missing from ${HOST}/badges.json: that badge never existed. Leave it and tell the user;
+- \`/api/badges/generate?...\` without \`primaryLabel\` or \`secondaryLabel\`;
+- a copy kept by GitHub's image proxy: it renews itself.
 
-Exceptions:
+## Copy the badges into the repository
 
-- \`/images/badges/<name>.png\`: PNG files no longer exist. Use \`.svg\`.
-- \`/images/featured/<name>.svg\`: was broken on forthebadge.com, works here.
-- \`/api/badges/generate?...\`: custom badges. Same parameters. Text decoration, font style and font variants are ignored.
-- A name missing from ${HOST}/badges.json: that badge never existed or was already broken. Leave it and tell the user.
-- A link to the home page, https://forthebadge.com, usually wrapped around a badge: point it to ${HOST}/.
-- Addresses on img.shields.io with \`style=for-the-badge\` belong to Shields.io. They keep working: do not touch them.
+For a user who prefers to depend on no site:
 
-Command for macOS and Linux, Markdown files only. It covers the replacement, not the exceptions:
+1. Search the documents of the repository (.md, .mdx, .html, .rst, .adoc) for images on \`forthebadge.com\` or \`${EARLIER_HOST.replace("https://", "")}\`, in any letter case, with or without \`www.\`.
+2. Download each SVG to \`.github/badges/<name>.svg\`. A custom badge (\`/api/badges/generate?...\`) is downloaded with its whole query, under a short name.
+3. Write that path, relative to the document, in place of the address of the image. Leave the links.
+4. Change nothing else, and show the diff to the user.
 
-\`\`\`bash
-grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 perl -pi -e 's#https?://(www\\.)?forthebadge\\.com#${HOST}#gi'
-\`\`\`
-
-## Keep the badges in the repository instead
-
-If the user prefers not to depend on any host: download each SVG from ${HOST}/images/badges/<name>.svg to \`.github/badges/<name>.svg\`, and write that path, relative to the document, in place of the address. The licence is MIT.
+The licence of the badges is MIT.
 
 ## Add a badge
 
@@ -60,13 +52,15 @@ Names: ${listed.join(", ")}
 
 Example: ${HOST}/api/badges/generate?primaryLabel=made+with&secondaryLabel=docker&secondaryIcon=docker
 
+PNG addresses (\`<name>.png\`) redirect to the SVG. Text decoration, font style and font variants are ignored.
+
 Limit: 100,000 custom badges a day for all users together, then they fail until midnight UTC. The listed badges are static files and have no limit. For a badge that must always show, save the SVG in the repository.
 
 Do not use it for a build status or a version: Shields.io does those.
 
 ## More
 
-- [Migration tool for people](${HOST}/)
+- [Tool that copies the badges, for people](${HOST}/#fix)
 - [Badge generator](${HOST}/generator/)
 - [Source](${REPOSITORY})
 - [The original project](${ORIGINAL_REPOSITORY})
