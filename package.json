@@ -29,7 +29,7 @@
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.1",
     "@fontsource-variable/roboto": "^5.3.1",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "simple-icons": "^16.41.0"
   },
   "devDependencies": {
@@ -39,14 +39,14 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "opentype.js": "^2.0.2",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript": "^7.1.2",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.176.1"
+    "wrangler": "^4.177.0"
   }
 }
