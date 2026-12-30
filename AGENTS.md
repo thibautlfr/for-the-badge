@@ -25,6 +25,6 @@ pnpm cli:build               # bundles the command
 - `badges.thibaut-lefrancois.com` serves the same files for good. Never remove that domain from the project.
 - The rules that find and replace addresses live in `src/core/migrate.ts`. When they change, `src/pages/llms.txt.ts` and `src/data/ai.ts` change too.
 - No analytics script, no cookie, no third-party request, no inline script.
-- Say what happened, no more: Andrew Fernandes Sbarbaro, one of the founding members, handed over the domain. He reads any text that names him before it is published. Never speak for him or for the contributors.
+- Say what happened, no more: one of the founding members handed over the domain. Texts that name people need their agreement before they are published. Never speak for them or for the contributors.
 - English everywhere. No em dashes, no "it's not X, it's Y", no forced triads, no emoji. Conventional Commits, no attribution line.
 - `main` is protected: a branch, a pull request, a squash merge.
