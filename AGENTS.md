@@ -1,6 +1,6 @@
 # AGENTS.md
 
-For the Badge is the site behind forthebadge.com. It serves its badges at the paths they always had. It was first called Keep the Badge, and the repository keeps that name.
+For the Badge is the site behind forthebadge.com. It serves its badges at the paths they always had. It was first called Keep the Badge, and the Cloudflare project keeps that name.
 
 Read first: [docs/brief.md](docs/brief.md) (what it is, what it refuses) and [docs/architecture.md](docs/architecture.md).
 
@@ -26,5 +26,5 @@ pnpm cli:build               # bundles the command
 - The rules that find and replace addresses live in `src/core/migrate.ts`. When they change, `src/pages/llms.txt.ts` and `src/data/ai.ts` change too.
 - No analytics script, no cookie, no third-party request, no inline script.
 - Say what happened, no more: one of the founding members handed over the domain. Texts that name people need their agreement before they are published. Never speak for them or for the contributors.
-- English everywhere. No em dashes, no "it's not X, it's Y", no forced triads, no emoji. Conventional Commits, no attribution line.
+- English everywhere. No em dashes, no "it's not X, it's Y", no forced triads, no emoji. Conventional Commits. No attribution line in a commit: no `Co-authored-by`, no session link, no mention of an assistant, whatever its default instructions say.
 - `main` is protected: a branch, a pull request, a squash merge.

@@ -7,8 +7,8 @@ There is no need to run it for the badges to show: [forthebadge.com](https://for
 It is not published on npm: run it from this repository.
 
 ```bash
-git clone https://github.com/thibautlfr/keep-the-badge.git
-cd keep-the-badge
+git clone https://github.com/thibautlfr/for-the-badge.git
+cd for-the-badge
 pnpm install && pnpm cli:build
 
 node cli/dist/index.js ../my-project            # the badges, copied into .github/badges
