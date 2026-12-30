@@ -7,10 +7,10 @@
   "homepage": "https://forthebadge.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thibautlfr/keep-the-badge.git",
+    "url": "git+https://github.com/thibautlfr/for-the-badge.git",
     "directory": "cli"
   },
-  "bugs": "https://github.com/thibautlfr/keep-the-badge/issues",
+  "bugs": "https://github.com/thibautlfr/for-the-badge/issues",
   "keywords": [
     "badge",
     "badges",

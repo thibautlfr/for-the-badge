@@ -2,7 +2,7 @@
 # Applies the settings that keep the public repository under its owner's control. Safe to run again.
 # Rulesets need a public repository on GitHub's free plan. Requires the gh command, signed in as the owner.
 set -euo pipefail
-repository="${1:-thibautlfr/keep-the-badge}"
+repository="${1:-thibautlfr/for-the-badge}"
 api() { gh api --silent -H "X-GitHub-Api-Version: 2022-11-28" "$@"; }
 
 echo "Squash merges only, no wiki, no projects, secret scanning"
