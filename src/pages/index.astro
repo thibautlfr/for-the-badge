@@ -2,111 +2,57 @@
 import BadgeTitle from "../components/BadgeTitle.astro";
 import Gallery from "../components/Gallery.astro";
 import MigrateTool from "../components/MigrateTool.astro";
-import { HOST, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
+import { EARLIER_HOST, NAME, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
 import { prompt } from "../data/ai.ts";
 import { badges } from "../data/catalog.ts";
 import Page from "../layouts/Page.astro";
 
-const bare = HOST.replace("https://", "");
 const count = badges.length;
-const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 perl -pi -e 's#https?://(www\\.)?forthebadge\\.com#${HOST}#gi'`;
+const words = NAME.split(" ");
+const deep = words.pop();
 ---
 
 <Page
-  title="Keep the Badge: your forthebadge.com badges, still online"
-  description={`forthebadge.com stops serving badges on December 31, 2026. The same ${String(count)} badges are here at the same paths, with a tool that fixes your README.`}
+  title={`${NAME}: badges for your README`}
+  description={`forthebadge.com stays online. Its ${String(count)} README badges keep working at the same addresses, and you can make your own.`}
 >
   <header slot="top" class="hero">
     <h1>
-      <span class="light">Keep the</span> <span class="deep">Badge</span>
+      <span class="light">{words.join(" ")}</span> <span class="deep">{deep}</span>
     </h1>
     <div class="wrap intro">
       <div>
         <p>
-          The badges of forthebadge.com disappear on <time datetime="2026-12-31">December 31, 2026</time>. If your
-          README uses them, it will show broken images. The same {count} badges are kept here, and your README takes a
-          minute to fix.
+          Your badges keep working. forthebadge.com was due to close on{" "}
+          <time datetime="2026-12-31">December 31, 2026</time>; it has a new keeper instead. Every address stays the
+          same, so your README needs no change.
         </p>
         <p class="routes">
-          <a class="button" href="#fix">
-            Fix my README
-          </a>
-          <a class="button second" href="#ai">
-            Let my AI do it
-          </a>
-          <a class="button second" href="#badges">
+          <a class="button" href="#badges">
             Browse the badges
+          </a>
+          <a class="button second" href="/generator/">
+            Make your own
+          </a>
+          <a class="button second" href="#fix">
+            Copy them into my project
           </a>
         </p>
       </div>
       <dl class="fate">
         <div>
-          <dt>If you do nothing</dt>
-          <dd>
-            <span class="broken">
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                <path fill="none" stroke="currentColor" d="M2.5 1.5h7l4 4v9h-11zM9.5 1.5v4h4M2.5 11l3-3 2 2 2-3 4 4" />
-              </svg>{" "}
-              forthebadge
-            </span>
-          </dd>
-        </div>
-        <div>
-          <dt>Once fixed</dt>
+          <dt>In your README</dt>
           <dd>
             <img src="/badges/built-with-love.svg" alt="built with love" width="152" height="35" />
           </dd>
         </div>
+        <div>
+          <dt>What you have to do</dt>
+          <dd>Nothing</dd>
+        </div>
       </dl>
     </div>
   </header>
-
-  <section id="fix" aria-label="Fix a README">
-    <MigrateTool />
-  </section>
-
-  <section class="wrap" id="ai">
-    <BadgeTitle light="Let your" deep="AI do it" family="uses" />
-    <div class="split">
-      <div class="prose">
-        <p>
-          Working with Claude Code, Codex, Cursor, Copilot or another assistant that can edit your files? Open your
-          project in it and give it this message. It is the quickest way when you have several projects.
-        </p>
-        <p>
-          <button class="button uses" type="button" data-copy={prompt} data-said="Copied. Paste it to your assistant.">
-            Copy the message
-          </button>
-        </p>
-        <p class="quiet">
-          Assistants can read everything they need in <a href="/llms.txt">llms.txt</a> and{" "}
-          <a href="/badges.json">badges.json</a>.
-        </p>
-      </div>
-      <pre class="command" tabindex="0">{prompt}</pre>
-    </div>
-  </section>
-
-  <section class="wrap" id="by-hand">
-    <BadgeTitle light="Fix it" deep="by hand" family="made" />
-    <div class="split">
-      <div class="prose">
-        <h3>One README</h3>
-        <p>
-          In every badge address, replace <code>forthebadge.com</code> with <code>{bare}</code>. The rest of the address
-          stays the same, even for badges made with the old generator.
-        </p>
-      </div>
-      <div class="prose">
-        <h3>A whole project, in a terminal</h3>
-        <p>On macOS or Linux, run this in the folder of the project, then check the changes and commit.</p>
-        <pre class="command" tabindex="0">{sed}</pre>
-        <button class="button second" type="button" data-copy={sed} data-said="Copied the command.">
-          Copy the command
-        </button>
-      </div>
-    </div>
-  </section>
 
   <section class="wrap" id="badges">
     <BadgeTitle light="All the" deep="badges" family="contains" />
@@ -128,15 +74,50 @@ const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 pe
     </div>
   </section>
 
+  <section class="keep" id="fix">
+    <div class="wrap">
+      <BadgeTitle light="Copy them" deep="into your project" family="uses" />
+      <div class="prose after">
+        <p>
+          You do not need this for your badges to show. It is for those who would rather count on no site at all: the
+          images go into your repository, and your README points at them.
+        </p>
+      </div>
+    </div>
+    <MigrateTool />
+  </section>
+
+  <section class="wrap" id="ai">
+    <BadgeTitle light="Let your" deep="AI do it" family="made" />
+    <div class="split">
+      <div class="prose">
+        <p>
+          Working with Claude Code, Codex, Cursor, Copilot or another assistant that can edit your files? Open your
+          project in it and give it this message.
+        </p>
+        <p>
+          <button class="button made" type="button" data-copy={prompt} data-said="Copied. Paste it to your assistant.">
+            Copy the message
+          </button>
+        </p>
+        <p class="quiet">
+          Assistants can read everything they need in <a href="/llms.txt">llms.txt</a> and{" "}
+          <a href="/badges.json">badges.json</a>.
+        </p>
+      </div>
+      <pre class="command" tabindex="0">{prompt}</pre>
+    </div>
+  </section>
+
   <section class="wrap" id="questions">
     <BadgeTitle light="Fair" deep="questions" family="plain" />
     <dl class="answers">
       <div>
-        <dt>Will this one close too?</dt>
+        <dt>Will it close again?</dt>
         <dd>
-          It is a folder of static files that costs nothing to host: no database, no accounts, no bill that grows with
-          traffic. That removes what usually closes such a service. If you would rather not count on anyone, copy the
-          files into your repository.
+          It is now a folder of static files that costs nothing to host: no database, no accounts, no bill that grows
+          with traffic. The domain name is the only expense. If you would rather count on nobody,{" "}
+          <a href="#fix">copy the badges into your project</a>.
         </dd>
       </div>
       <div>
@@ -149,10 +130,22 @@ const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 pe
         </dd>
       </div>
       <div>
-        <dt>Is it the official successor?</dt>
+        <dt>Who runs it now?</dt>
         <dd>
-          No. It is an independent project that reuses <a href={ORIGINAL_REPOSITORY}>the original badges</a>, published
-          under the MIT licence. Thanks to Andrew Fernandes Sbarbaro and the contributors for twelve years of them.
+          <a href="https://thibaut-lefrancois.com">Thibaut Lefrançois</a>. Andrew Fernandes Sbarbaro, one of the
+          founding members of For the Badge, handed him the domain so that no README breaks. Thanks to Andrew and the
+          contributors for twelve years of <a href={ORIGINAL_REPOSITORY}>badges</a>.
+        </dd>
+      </div>
+      <div>
+        <dt>I moved my README to {EARLIER_HOST.replace("https://", "")}. Should I move it back?</dt>
+        <dd>No. Both addresses serve the same files, and both stay.</dd>
+      </div>
+      <div>
+        <dt>Where is my account?</dt>
+        <dd>
+          Accounts, awards and background removal ended with the former site, and nothing they held was passed on. Badge
+          addresses made with the generator still work.
         </dd>
       </div>
       <div>
@@ -163,17 +156,17 @@ const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 pe
         </dd>
       </div>
       <div>
-        <dt>My README still shows the old image. Why?</dt>
+        <dt>My badge still announces the closing. Why?</dt>
         <dd>
-          GitHub keeps its own copy of README images for a while. Reload the page without its cache, or wait a few
-          minutes.
+          GitHub keeps its own copy of README images, and custom badges were sent with permission to keep them for a
+          year. To renew one, copy the address of the image from your README page on GitHub, and run{" "}
+          <code>curl -X PURGE</code> followed by that address.
         </dd>
       </div>
       <div>
         <dt>My badges come from img.shields.io. Are they affected?</dt>
         <dd>
-          No. Shields.io is another service and it is not closing, even for badges with <code>style=for-the-badge</code>
-          in their address. Only addresses on <code>forthebadge.com</code> stop working.
+          No. Shields.io is another service, even for badges with <code>style=for-the-badge</code> in their address.
         </dd>
       </div>
       <div>
@@ -185,9 +178,9 @@ const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 pe
       <div>
         <dt id="feedback">Something wrong, or missing?</dt>
         <dd>
-          Say it <a href={`${REPOSITORY}/issues/new/choose`}>on GitHub</a>: a badge that does not migrate, a bug, an
-          idea. Without a GitHub account, write to
-          <a href="mailto:hello@thibaut-lefrancois.com?subject=Keep%20the%20Badge">hello@thibaut-lefrancois.com</a>, in
+          Say it <a href={`${REPOSITORY}/issues/new/choose`}>on GitHub</a>: a badge that does not show, a bug, an idea.
+          Without a GitHub account, write to
+          <a href="mailto:hello@thibaut-lefrancois.com?subject=forthebadge.com">hello@thibaut-lefrancois.com</a>, in
           English or in French.
         </dd>
       </div>
@@ -294,27 +287,19 @@ const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 pe
     margin: 0;
   }
 
-  .broken {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.2rem 0.4rem;
-    border: 1px solid var(--line);
-    color: var(--quiet);
-  }
-
   @media (width >= 60rem) {
     .intro {
       grid-template-columns: minmax(0, 1fr) auto;
     }
   }
 
-  section.wrap {
+  section.wrap,
+  .keep {
     padding-top: 5.5rem;
   }
 
-  h3 {
-    font: 800 1.125rem/1.3 var(--heavy);
+  .keep > .wrap {
+    margin-bottom: 2.5rem;
   }
 
   .split {
@@ -327,10 +312,6 @@ const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 pe
     .split {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
-  }
-
-  .prose > h3 + * {
-    margin-top: 0.5rem;
   }
 
   .command {

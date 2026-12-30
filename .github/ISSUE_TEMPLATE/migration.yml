@@ -1,5 +1,5 @@
-name: A badge does not migrate
-description: An address from forthebadge.com that the tool misses or gets wrong
+name: A badge does not show, or looks wrong
+description: An address from forthebadge.com that used to work, or that the copying tool gets wrong
 labels: [migration]
 body:
   - type: input

@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { HOST, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
+import { HOST, NAME, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
 
 interface Props {
   title: string;
@@ -24,7 +24,7 @@ const address = new URL(Astro.url.pathname, HOST);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={address} />
     <meta property="og:image" content={new URL("/social.png", HOST)} />
-    <meta property="og:image:alt" content="A badge that reads: keep the badge." />
+    <meta property="og:image:alt" content={`A badge that reads: ${NAME.toLowerCase()}.`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#e36d25" />
   </head>
@@ -34,7 +34,7 @@ const address = new URL(Astro.url.pathname, HOST);
     </a>
     <slot name="top">
       <p class="wrap home">
-        <a href="/">Keep the Badge</a>
+        <a href="/">{NAME}</a>
       </p>
     </slot>
     <main id="main">
@@ -42,17 +42,16 @@ const address = new URL(Astro.url.pathname, HOST);
     </main>
     <footer class="wrap">
       <nav aria-label="Site">
-        <a href="/">Fix a README</a>
         <a href="/#badges">All the badges</a>
         <a href="/generator/">Make your own</a>
+        <a href="/#fix">Copy your badges</a>
         <a href="/about/">About and legal notice</a>
         <a href="/#feedback">Give feedback</a>
         <a href={REPOSITORY}>Source on GitHub</a>
       </nav>
       <p>
         Kept online by <a href="https://thibaut-lefrancois.com">Thibaut Lefrançois</a>, freelance full-stack developer.
-        The badges are the work of the <a href={ORIGINAL_REPOSITORY}>For the Badge</a> contributors, under the MIT
-        licence. Independent project, not affiliated with For the Badge.
+        The badges are the work of the <a href={ORIGINAL_REPOSITORY}>original contributors</a>, under the MIT licence.
       </p>
     </footer>
     <p id="notice" class="notice" role="status"></p>

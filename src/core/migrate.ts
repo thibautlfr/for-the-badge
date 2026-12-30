@@ -1,4 +1,4 @@
-// Finds every forthebadge.com address in a text and replaces it. Works on plain text, so it does not
+// Finds every address of this site in a text and replaces it. Works on plain text, so it does not
 // care whether the badge sits in Markdown, HTML or reStructuredText, and touches nothing else.
 import { shieldsForBadge, shieldsForSpec } from "./shields.ts";
 import { parseSpec, type Spec } from "./spec.ts";
@@ -14,8 +14,6 @@ export interface Options {
   badges: readonly Badge[];
   /** Origin of this site, without a trailing slash. */
   host: string;
-  /** Where links to the original's pages lead when the badges no longer come from us. */
-  original: string;
   /** Address of a copied file as seen from the text, for example ".github/badges/uses-git.svg". */
   copyTo?: (file: string) => string;
 }
@@ -29,12 +27,14 @@ export interface Change {
 export interface Migration {
   text: string;
   changes: Change[];
-  /** Addresses on forthebadge.com that match no known badge. They are left as they are. */
+  /** Addresses of this site that match no known badge. They are left as they are. */
   unknown: string[];
   files: BadgeFile[];
 }
 
-const ADDRESS = /(?:https?:)?\/\/(?:www\.)?forthebadge\.com(?![\w-]|\.\w)(?::\d+)?(?:[/?#][^\s"'<>)\]\\]*)?/gi;
+// The second host served the badges before this one, and still does (EARLIER_HOST in src/config.ts).
+const ADDRESS =
+  /(?:https?:)?\/\/(?:(?:www\.)?forthebadge\.com|badges\.thibaut-lefrancois\.com)(?![\w-]|\.\w)(?::\d+)?(?:[/?#][^\s"'<>)\]\\]*)?/gi;
 // The PNG versions were dropped by the original years ago: those images are already broken.
 const BADGE_PATH = /^\/(?:images\/)?(?:badges|featured)\/([^/]+)\.(?:svg|png)\/?$/i;
 /** Names seen in public READMEs that never existed, next to the badge they meant. */
@@ -112,7 +112,8 @@ export function migrate(text: string, options: Options): Migration {
     // Any other image or API address has no equivalent here.
     if (/^\/api\/|\.\w{2,4}$/i.test(url.pathname)) return keep();
 
-    if (mode !== "hosted") return replaceWith("link", options.original);
+    // The site is still there: a link to it stays, wherever the images come from.
+    if (mode !== "hosted") return match;
     return replaceWith("link", /^\/generator\/?$/i.test(url.pathname) ? `${host}/generator/${url.search}` : `${host}/`);
   });
 

@@ -1,10 +1,10 @@
 {
   "name": "keep-the-badge",
   "version": "1.0.0",
-  "description": "Replace forthebadge.com badges in every README of a repository, before or after they break.",
+  "description": "Copy the forthebadge.com badges of a repository into it, so that its READMEs depend on no site.",
   "license": "MIT",
   "author": "Thibaut Lefrançois (https://thibaut-lefrancois.com)",
-  "homepage": "https://badges.thibaut-lefrancois.com",
+  "homepage": "https://forthebadge.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/thibautlfr/keep-the-badge.git",
@@ -17,7 +17,7 @@
     "readme",
     "forthebadge",
     "for-the-badge",
-    "migration"
+    "offline"
   ],
   "type": "module",
   "bin": "dist/index.js",

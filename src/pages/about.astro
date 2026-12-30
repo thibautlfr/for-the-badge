@@ -1,30 +1,42 @@
 ---
 import BadgeTitle from "../components/BadgeTitle.astro";
-import { ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
+import { EARLIER_HOST, NAME, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
 import Page from "../layouts/Page.astro";
 ---
 
 <Page
-  title="About | Keep the Badge"
+  title={`About | ${NAME}`}
   description="Where the badges come from, who keeps them online, how they are licensed, and the legal notice."
 >
   <div class="wrap top">
     <BadgeTitle light="About" deep="this site" family="uses" as="h1" />
     <div class="prose">
       <p>
-        For the Badge started in 2014 as a joke about “build passing” and ended up in READMEs all over GitHub. On
-        December 31, 2026 its founder, Andrew Fernandes Sbarbaro, closes the service that hosts the images. He leaves
-        the code and the badges to everyone, under the MIT licence.
+        For the Badge started in 2014 as a joke about “build passing” and ended up in READMEs all over GitHub. Andrew
+        Fernandes Sbarbaro, one of its founding members, planned to close it on December 31, 2026, and left the code and
+        the badges to everyone under the MIT licence.
       </p>
       <p>
-        This site keeps those images online, at the same paths, so that repairing a README takes one replacement. It is
-        an independent project: it speaks neither for the original nor for its founder.
+        Thibaut Lefrançois had put the same badges back online at another address, under the name Keep the Badge. Andrew
+        then handed him the domain and let him use the name, so that no README breaks. The addresses, the badges and
+        their licence stay as they were. This site speaks neither for Andrew nor for the contributors.
       </p>
+      <p>
+        <a href={EARLIER_HOST}>{EARLIER_HOST.replace("https://", "")}</a>, that other address, serves the same files and
+        stays.
+      </p>
+
+      <h2>Promises</h2>
+      <ul>
+        <li>An address that shows a badge today will show the same badge tomorrow.</li>
+        <li>No price, no advertising, no tracking.</li>
+        <li>The domain will not be sold.</li>
+      </ul>
 
       <h2>Credits</h2>
       <ul>
         <li>
-          The badges: the <a href={ORIGINAL_REPOSITORY}>For the Badge</a> contributors, MIT licence.
+          The badges: the <a href={ORIGINAL_REPOSITORY}>original contributors</a>, MIT licence.
         </li>
         <li>
           The code of this site: <a href={REPOSITORY}>on GitHub</a>, MIT licence.
@@ -37,10 +49,10 @@ import Page from "../layouts/Page.astro";
 
       <h2>Your data</h2>
       <p>
-        No cookies, no tracking script, no accounts. A README you paste stays in your browser. When you name a
-        repository, your browser asks GitHub for its README. The host, Cloudflare, sees the address of each request, as
-        any web host does. It also counts how many custom badges are drawn, which tells whether the free plan is still
-        enough.
+        No cookies, no tracking script, no accounts. The accounts of the former site, and what they held, were not
+        passed on. A README you paste stays in your browser. When you name a repository, your browser asks GitHub for
+        its README. The host, Cloudflare, sees the address of each request, as any web host does. It also counts how
+        many custom badges are drawn, which tells whether the free plan is still enough.
       </p>
 
       <h2 id="limits">Limits</h2>

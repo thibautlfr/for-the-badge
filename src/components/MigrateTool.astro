@@ -43,15 +43,9 @@ import { example } from "../data/example.ts";
     <fieldset>
       <legend>Then, what to replace the badges with</legend>
       <label class="choice">
-        <input type="radio" name="mode" value="hosted" checked />
+        <input type="radio" name="mode" value="copied" checked />
         <span>
-          <b>The same badges, from this site</b> The simplest. Only the address changes.
-        </span>
-      </label>
-      <label class="choice">
-        <input type="radio" name="mode" value="copied" />
-        <span>
-          <b>The same badges, saved in your project</b> You add the image files, and no site can break them again.
+          <b>The same badges, saved in your project</b> You add the image files, and count on no site.
         </span>
       </label>
       <label class="choice">
@@ -68,7 +62,7 @@ import { example } from "../data/example.ts";
       <ol id="steps" class="steps"></ol>
       <div class="actions">
         <button class="button" type="button" id="copy-result">
-          Copy the fixed README
+          Copy the new README
         </button>
         <button class="button second" type="button" id="download" hidden>
           Download the badges
@@ -78,8 +72,8 @@ import { example } from "../data/example.ts";
         </a>
       </div>
       <details>
-        <summary>See the fixed README</summary>
-        <pre id="result" class="result" tabindex="0" aria-label="The fixed README"></pre>
+        <summary>See the new README</summary>
+        <pre id="result" class="result" tabindex="0" aria-label="The new README"></pre>
       </details>
       <p class="report">
         A badge looks wrong, or something is missing? <a href="/#feedback">Tell me</a>.
@@ -88,7 +82,7 @@ import { example } from "../data/example.ts";
   </div>
 </form>
 <noscript>
-  <p class="wrap">This tool needs JavaScript. The two other ways below do the same job.</p>
+  <p class="wrap">This tool needs JavaScript. The message for an assistant, below, does the same job.</p>
 </noscript>
 
 <script>

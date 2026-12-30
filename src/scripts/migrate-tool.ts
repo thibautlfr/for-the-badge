@@ -1,4 +1,4 @@
-import { HOST, ORIGINAL_REPOSITORY } from "../config.ts";
+import { HOST } from "../config.ts";
 import { migrate, type BadgeFile, type Migration, type Mode } from "../core/migrate.ts";
 import type { Badge } from "../core/types.ts";
 import { copy, download, need, notify } from "./notice.ts";
@@ -23,7 +23,7 @@ let current: Migration | undefined;
 /** Path of the loaded README in its repository: copied badges are addressed from there. */
 let loadedPath = "README.md";
 
-const isMode = (value: unknown): value is Mode => value === "hosted" || value === "copied" || value === "shields";
+const isMode = (value: unknown): value is Mode => value === "copied" || value === "shields";
 const plural = (count: number, word: string): string => `${String(count)} ${word}${count === 1 ? "" : "s"}`;
 
 /** Where this very site serves the address, so the badges found show from any deployment. */
@@ -31,12 +31,11 @@ const local = (address: string): string => address.replaceAll("&amp;", "&").repl
 
 function show(): void {
   const chosen = new FormData(form).get("mode");
-  const mode = isMode(chosen) ? chosen : "hosted";
+  const mode = isMode(chosen) ? chosen : "copied";
   const up = "../".repeat(loadedPath.split("/").length - 1);
   const options = {
     badges,
     host: HOST,
-    original: ORIGINAL_REPOSITORY,
     copyTo: (file: string) => `${up}${FOLDER}/${file}`,
   };
   current = migrate(source.value, { ...options, mode });
@@ -55,19 +54,16 @@ function show(): void {
   }
   output.append(text.slice(at));
 
-  const pictures = changes.filter(({ kind }) => kind !== "link");
-  if (changes.length > 0) {
-    const links = changes.length - pictures.length;
-    summary.textContent = `${plural(pictures.length, "badge")} fixed${links > 0 ? `, ${plural(links, "link")} updated` : ""}.`;
-  } else if (source.value.trim()) summary.textContent = "This README has no forthebadge.com badge. Nothing to fix.";
-  else summary.textContent = "Your fixed README will be ready here.";
+  if (changes.length > 0) summary.textContent = `${plural(changes.length, "badge")} replaced.`;
+  else if (source.value.trim()) summary.textContent = "This README has no badge from this site. Nothing to copy.";
+  else summary.textContent = "Your new README will be ready here.";
   if (unknown.length > 0)
     summary.textContent += ` Left as they are, because no such badge exists: ${unknown.join(", ")}`;
 
   ready.hidden = changes.length === 0;
   downloadButton.hidden = files.length === 0;
   const instructions = [
-    "Copy the fixed README.",
+    "Copy the new README.",
     `${edit.hidden ? "Open your README" : "Open it on GitHub"}, select everything and paste over it.`,
     ...(files.length > 0
       ? [`Download the badges, and add the ${FOLDER} folder of the archive at the root of your project.`]
@@ -167,7 +163,7 @@ need("#try", HTMLButtonElement).addEventListener("click", () => {
   show();
 });
 copyButton.addEventListener("click", () => {
-  if (current) void copy(current.text, "Copied the fixed README.");
+  if (current) void copy(current.text, "Copied the new README.");
 });
 downloadButton.addEventListener("click", () => {
   if (!current) return;
