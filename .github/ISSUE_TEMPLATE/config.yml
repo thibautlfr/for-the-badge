@@ -1,10 +1,10 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Fix a README
-    url: https://badges.thibaut-lefrancois.com
-    about: The migration tool, no issue needed.
+  - name: Copy your badges into your project
+    url: https://forthebadge.com/#fix
+    about: The tool on the site, no issue needed.
   - name: Rather write an email
-    url: https://badges.thibaut-lefrancois.com/#feedback
+    url: https://forthebadge.com/#feedback
     about: The address is on the site, in French or in English.
   - name: Build status and version badges
     url: https://shields.io

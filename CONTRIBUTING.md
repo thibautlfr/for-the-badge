@@ -2,7 +2,7 @@
 
 Issues and pull requests are welcome. One person reviews them, so small and focused goes faster.
 
-## A badge that does not migrate
+## A badge that does not show
 
 Open an issue with the address as it is written in your README. That is the most useful report there is.
 

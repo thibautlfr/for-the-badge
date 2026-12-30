@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Keep the Badge serves the badges of forthebadge.com (closed on 2026-12-31) at the same paths, and migrates READMEs.
+For the Badge is the site behind forthebadge.com. It serves its badges at the paths they always had. It was first called Keep the Badge, and the repository keeps that name.
 
 Read first: [docs/brief.md](docs/brief.md) (what it is, what it refuses) and [docs/architecture.md](docs/architecture.md).
 
-Helping someone replace their forthebadge.com badges, rather than working on this code? Follow https://badges.thibaut-lefrancois.com/llms.txt (source: `src/pages/llms.txt.ts`).
+Helping someone with their forthebadge.com badges, rather than working on this code? Follow https://forthebadge.com/llms.txt (source: `src/pages/llms.txt.ts`).
 
 ## Commands
 
@@ -22,8 +22,9 @@ pnpm cli:build               # bundles the command
 - Never rename or delete a file in `badges/`, never remove a line of `badges/served.txt`.
 - Anything read from a query string goes through `src/core/spec.ts`. No string is pasted into an SVG without `escapeXml`.
 - `src/core/` uses neither the DOM nor Node.
-- The migration rules live in `src/core/migrate.ts`. When they change, `src/pages/llms.txt.ts` and `src/data/ai.ts` change too.
+- `badges.thibaut-lefrancois.com` serves the same files for good. Never remove that domain from the project.
+- The rules that find and replace addresses live in `src/core/migrate.ts`. When they change, `src/pages/llms.txt.ts` and `src/data/ai.ts` change too.
 - No analytics script, no cookie, no third-party request, no inline script.
-- Never present the project as For the Badge's official successor.
+- Say what happened, no more: one of the founding members handed over the domain. Texts that name people need their agreement before they are published. Never speak for them or for the contributors.
 - English everywhere. No em dashes, no "it's not X, it's Y", no forced triads, no emoji. Conventional Commits, no attribution line.
 - `main` is protected: a branch, a pull request, a squash merge.

@@ -4,8 +4,7 @@ import { badges } from "../src/data/catalog.ts";
 import addresses from "./addresses.json";
 
 const host = "https://badges.example";
-const original = "https://github.com/example/original";
-const run = (text: string, mode: Mode = "hosted") => migrate(text, { mode, badges, host, original });
+const run = (text: string, mode: Mode = "hosted") => migrate(text, { mode, badges, host });
 
 describe("migrate", () => {
   it("changes only the host of a badge, and points its link home", () => {
@@ -21,6 +20,7 @@ describe("migrate", () => {
       "//forthebadge.com/badges/built-with-love.svg",
       "https://www.forthebadge.com/images/badges/Built-With-Love.svg",
       "https://forthebadge.com/images/badges/built-with-love.png",
+      "https://badges.thibaut-lefrancois.com/images/badges/built-with-love.svg",
     ])
       expect(run(from).text).toBe(`${host}/images/badges/built-with-love.svg`);
   });
@@ -49,6 +49,7 @@ describe("migrate", () => {
       "https://forthebadge.com/images/badges/never-existed.svg",
       "https://forthebadge.com.example/images/badges/built-with-love.svg",
       "https://notforthebadge.com/images/badges/built-with-love.svg",
+      "https://thibaut-lefrancois.com/images/badges/built-with-love.svg",
       "https://img.shields.io/badge/a-b-red?style=for-the-badge",
     ])
       expect(run(text).text).toBe(text);
@@ -61,6 +62,14 @@ describe("migrate", () => {
       `${host}/images/badges/uses-git.svg&#41;`,
     );
     expect(run("`https://forthebadge.com/`").text).toBe(`\`${host}/\``);
+  });
+
+  it("leaves the links to the site when the images are copied", () => {
+    const link = "](https://forthebadge.com)";
+    const { text, changes, unknown } = run(`[![a](https://forthebadge.com/badges/uses-git.svg)${link}`, "copied");
+    expect(text).toBe(`[![a](.github/badges/uses-git.svg)${link}`);
+    expect(changes).toHaveLength(1);
+    expect(unknown).toHaveLength(0);
   });
 
   it("lists the files to copy once each", () => {
@@ -87,8 +96,8 @@ describe("migrate", () => {
   it("handles the addresses found in public READMEs", () => {
     for (const mode of ["hosted", "copied", "shields"] as const) {
       const { text, unknown } = run(addresses.join("\n"), mode);
-      const left = text.split("\n").filter((line) => /forthebadge\.com/i.test(line));
-      expect(left.length).toBe(unknown.length);
+      const images = /forthebadge\.com\S*(?:\/api\/|\.(?:svg|png))/i;
+      expect(text.split("\n").filter((line) => images.test(line)).length).toBe(unknown.length);
       expect(unknown.length / addresses.length).toBeLessThan(0.05);
     }
   });

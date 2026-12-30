@@ -2,13 +2,21 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
+import { NAME } from "../src/config.ts";
 import { renderBadge, type Glyphs } from "../src/core/render.ts";
 import { parseSpec } from "../src/core/spec.ts";
 
 const root = path.join(import.meta.dirname, "..");
 const glyphs = JSON.parse(await readFile(path.join(root, "src/data/glyphs.json"), "utf8")) as Glyphs;
+const words = NAME.split(" ");
+const deep = words.pop() ?? "";
 const spec = parseSpec(
-  new URLSearchParams("primaryLabel=keep the&secondaryLabel=badge&primaryBGColor=e36d25&secondaryBGColor=c9541d"),
+  new URLSearchParams({
+    primaryLabel: words.join(" "),
+    secondaryLabel: deep,
+    primaryBGColor: "e36d25",
+    secondaryBGColor: "c9541d",
+  }),
 );
 if (typeof spec === "string") throw new Error(spec);
 

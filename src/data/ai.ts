@@ -1,11 +1,12 @@
 import { HOST } from "../config.ts";
 
 /** What a visitor gives to an assistant. Complete by itself: some assistants cannot open a link. */
-export const prompt = `The badges served by forthebadge.com stop working on December 31, 2026. Fix them in this repository.
+export const prompt = `Copy the forthebadge.com badges of this repository into it, so that its documents depend on no site. They still work: this is a choice, not a repair.
 
-1. Find every address on forthebadge.com in the README and the other documents (Markdown, HTML, reStructuredText).
-2. Replace only the host, https://forthebadge.com, with ${HOST}. Keep the path and the query as they are.
-3. Badge addresses ending in .png no longer exist: use .svg. A badge missing from ${HOST}/badges.json never existed: leave it and tell me.
-4. Change nothing else. Show me the diff before you commit.
+1. Find every image address on forthebadge.com or badges.thibaut-lefrancois.com in the README and the other documents (Markdown, HTML, reStructuredText).
+2. Download each SVG to .github/badges/<name>.svg. For an address with /api/badges/generate, keep its whole query and choose a short name.
+3. Replace the address of the image with the path of the file, relative to the document.
+4. Change nothing else, not even the links around the badges. Show me the diff before you commit.
 
-Full instructions, and how to copy the badges into the repository instead: ${HOST}/llms.txt`;
+A badge missing from ${HOST}/badges.json never existed: leave it and tell me.
+Full instructions: ${HOST}/llms.txt`;
