@@ -3,6 +3,7 @@
 //  - an address that was served stays served (badges/served.txt only ever grows).
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { technologyBadges } from "../src/data/technologies.ts";
 
 const root = path.join(import.meta.dirname, "../badges");
 const SIZE_LIMIT = 70_000;
@@ -48,6 +49,8 @@ async function run(): Promise<void> {
       );
     }
   }
+  // Drawn when the site is built, and served forever like the files
+  present.push(...technologyBadges.map(({ name }) => `${name}.svg`));
   const served = (await readFile(path.join(root, "served.txt"), "utf8")).split("\n").filter(Boolean);
   problems.push(
     ...served
