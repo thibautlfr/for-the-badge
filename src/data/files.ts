@@ -1,5 +1,7 @@
 // The badge files, emitted at every address the original answered on.
 import type { APIRoute, GetStaticPaths } from "astro";
+import { drawTechnology } from "./draw-technology.ts";
+import { technologyBadges } from "./technologies.ts";
 
 const files = {
   badges: import.meta.glob<string>("/badges/*.svg", { query: "?raw", import: "default", eager: true }),
@@ -8,11 +10,15 @@ const files = {
 
 export function badgeRoute(folder: keyof typeof files): { getStaticPaths: GetStaticPaths; GET: APIRoute } {
   return {
-    getStaticPaths: () =>
-      Object.entries(files[folder]).map(([path, svg]) => ({
+    getStaticPaths: () => [
+      ...Object.entries(files[folder]).map(([path, svg]) => ({
         params: { name: path.slice(path.lastIndexOf("/") + 1, -4) },
         props: { svg },
       })),
+      ...(folder === "badges"
+        ? technologyBadges.map((badge) => ({ params: { name: badge.name }, props: { svg: drawTechnology(badge) } }))
+        : []),
+    ],
     GET: ({ props }) => new Response(props["svg"] as string, { headers: { "Content-Type": "image/svg+xml" } }),
   };
 }
